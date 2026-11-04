@@ -1,0 +1,50 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 9.00
+# Visual C++ Express 2005
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ufi", "ufi\ufi.vcproj", "{9CDBAC28-9E21-48C7-9562-CEF9300C291A}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "win32_uflib", "win32_uflib\win32_uflib.vcproj", "{223CD063-FFA2-41F9-B71D-01942EF67085}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "uflupdate", "uflupdate\uflupdate.vcproj", "{7EEC81BD-CFFF-4D33-8D25-637930EF8345}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "uflreg", "uflreg\uflreg.vcproj", "{CE464608-1F3A-451C-9EC0-B1AB9C7EB086}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "net_uflib", "net_uflib\net_uflib.vcproj", "{D84DB3CA-E0A3-4D7D-B7F7-B6399CDAB184}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "fileio_uflib", "fileio_uflib\fileio_uflib.vcproj", "{03A5E686-A1F1-483C-B082-13A42664860D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Win32 = Debug|Win32
+		Release|Win32 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9CDBAC28-9E21-48C7-9562-CEF9300C291A}.Debug|Win32.ActiveCfg = Debug|Win32
+		{9CDBAC28-9E21-48C7-9562-CEF9300C291A}.Debug|Win32.Build.0 = Debug|Win32
+		{9CDBAC28-9E21-48C7-9562-CEF9300C291A}.Release|Win32.ActiveCfg = Release|Win32
+		{9CDBAC28-9E21-48C7-9562-CEF9300C291A}.Release|Win32.Build.0 = Release|Win32
+		{223CD063-FFA2-41F9-B71D-01942EF67085}.Debug|Win32.ActiveCfg = Debug|Win32
+		{223CD063-FFA2-41F9-B71D-01942EF67085}.Debug|Win32.Build.0 = Debug|Win32
+		{223CD063-FFA2-41F9-B71D-01942EF67085}.Release|Win32.ActiveCfg = Release|Win32
+		{223CD063-FFA2-41F9-B71D-01942EF67085}.Release|Win32.Build.0 = Release|Win32
+		{7EEC81BD-CFFF-4D33-8D25-637930EF8345}.Debug|Win32.ActiveCfg = Debug|Win32
+		{7EEC81BD-CFFF-4D33-8D25-637930EF8345}.Debug|Win32.Build.0 = Debug|Win32
+		{7EEC81BD-CFFF-4D33-8D25-637930EF8345}.Release|Win32.ActiveCfg = Release|Win32
+		{7EEC81BD-CFFF-4D33-8D25-637930EF8345}.Release|Win32.Build.0 = Release|Win32
+		{CE464608-1F3A-451C-9EC0-B1AB9C7EB086}.Debug|Win32.ActiveCfg = Debug|Win32
+		{CE464608-1F3A-451C-9EC0-B1AB9C7EB086}.Debug|Win32.Build.0 = Debug|Win32
+		{CE464608-1F3A-451C-9EC0-B1AB9C7EB086}.Release|Win32.ActiveCfg = Release|Win32
+		{CE464608-1F3A-451C-9EC0-B1AB9C7EB086}.Release|Win32.Build.0 = Release|Win32
+		{D84DB3CA-E0A3-4D7D-B7F7-B6399CDAB184}.Debug|Win32.ActiveCfg = Debug|Win32
+		{D84DB3CA-E0A3-4D7D-B7F7-B6399CDAB184}.Debug|Win32.Build.0 = Debug|Win32
+		{D84DB3CA-E0A3-4D7D-B7F7-B6399CDAB184}.Release|Win32.ActiveCfg = Release|Win32
+		{D84DB3CA-E0A3-4D7D-B7F7-B6399CDAB184}.Release|Win32.Build.0 = Release|Win32
+		{03A5E686-A1F1-483C-B082-13A42664860D}.Debug|Win32.ActiveCfg = Debug|Win32
+		{03A5E686-A1F1-483C-B082-13A42664860D}.Debug|Win32.Build.0 = Debug|Win32
+		{03A5E686-A1F1-483C-B082-13A42664860D}.Release|Win32.ActiveCfg = Release|Win32
+		{03A5E686-A1F1-483C-B082-13A42664860D}.Release|Win32.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

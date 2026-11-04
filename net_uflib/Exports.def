@@ -1,0 +1,12 @@
+
+LIBRARY net.uflib
+
+EXPORTS
+	sock_open @1
+	sock_close @2
+	sock_bind @3
+	sock_setRemoteHost @4
+	sock_sendStr @5
+	sock_recvStr @6
+	
+	

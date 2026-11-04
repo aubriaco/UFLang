@@ -1,0 +1,13 @@
+
+LIBRARY fileio.uflib
+
+EXPORTS
+	file_open @1
+	file_close @2
+	file_readStr @3
+	file_writeStr @4
+	file_size @5
+	file_readNTStr @6
+	file_readInt @7
+	file_readFloat @8
+	

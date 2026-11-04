@@ -1,0 +1,6 @@
+
+LIBRARY win32.uflib
+
+EXPORTS
+	showMessageBox @1
+	

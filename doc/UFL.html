@@ -1,0 +1,99 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<title>UFL Documentation</title>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<meta http-equiv="Cache-control" content="no-cache" />
+<link rel="StyleSheet" type="text/css" href="inc/style.css" />
+</head>
+<body>
+<div id="wrapper">
+	<h1>UFL</h1>
+	Still in development, documentation not final.
+	<a name="index"></a><h2>Index</h2>
+	<ol>
+		<li><a href="#the_syntax">The Syntax</a></li>
+		<li><a href="#defining_variables">Defining Variables</a></li>
+		<li><a href="#defining_functions">Defining Functions</a></li>
+		<li><a href="#calling_functions">Calling Functions</a></li>
+		<li><a href="#logic">Logic</a></li>
+		<li><a href="#core_calls">Core Calls</a></li>
+	</ol>
+	<a name="the_syntax"></a><h2>The Syntax</h2>
+	When UFI parses a file, the file is separated into tokens which are then put into lines.
+	Lines end with the ";" character.
+	<code>
+		print "Hello World\n";<br />
+		pause;<br />
+	</code>
+	<a name="defining_variables"></a><h2>Defining Variables</h2>
+	To define a variable use the def token followed by the name of the variable and its value.
+	<h3>Example</h3>
+	<code>
+		def x 12;<br />
+		def f 5.0;<br />
+		def s "a string";<br />
+	</code>
+	<a name="defining_functions"></a><h2>Defining Functions</h2>
+	To define a function use the func token followed by the name of the function you want to define.
+	<h3>Example</h3>
+	<code>
+		func test;<br />
+		&nbsp;&nbsp;&nbsp;print "Hello World\n";<br />
+		&nbsp;&nbsp;&nbsp;ret 0;<br />
+		end;<br />
+	</code>
+	<a name="calling_functions"></a><h2>Calling Functions</h2>
+	To call a function simply put the name of the function followed by its arguments.
+	<h3>Example</h3>
+	<code>
+		test;<br />
+	</code>
+	You can send any data type or constant through an argument.
+	<h3>Example</h3>
+	<code>
+		def x 5;<br />
+		test x "test";<br />
+	</code>
+	<small>Sends the value of x and the string "test".</small><br />
+	<br />
+	You can also call a function in an argument.
+	<h3>Example</h3>
+	<code>
+		print (test);<br />
+		<br />
+		print (test x "test");<br />
+	</code>
+	<a name="logic"></a><h2>Logic</h2>
+	The logic is the same as in any other language.
+	<h3>Example</h3>
+	<code>
+		def x 2;<br />
+		def y x;<br />
+		if x = y;<br />
+		&nbsp;&nbsp;&nbsp;print "equal\n";<br />
+		end;<br />
+	</code>
+	<a name="core_calls"></a><h2>Core Calls</h2>
+	There are various core calls which are integrated into the interpreter.
+	<ul>
+		<li>
+			<b>print [argument]</b><br />
+			Prints the argument to screen.
+		</li>
+		<li>
+			<b>pause</b><br />
+			Pauses till the user presses enter.
+		</li>
+		<li>
+			<b>readinput</b><br />
+			Returns a string from user input.
+			<h3>Example</h3>
+			<code>
+				def buf (readinput);<br />
+			</code>
+		</li>
+	</ul>
+</div>
+</body>
+</html>
