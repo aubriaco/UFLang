@@ -1,0 +1,6 @@
+sock_open
+sock_close
+sock_bind
+sock_setRemoteHost
+sock_sendStr
+sock_recvStr

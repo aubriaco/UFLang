@@ -1,0 +1,17 @@
+@lib:fileio;
+
+def fp (file_open "output.txt" "wb");
+if fp = 0;
+    print "Cannot open output.txt\n";
+else;
+    file_writeStr fp "Hello from UFL!\n";
+    file_close fp;
+    print "File written.\n";
+end;
+
+def fp (file_open "output.txt" "rb");
+if fp != 0;
+    def size (file_size fp);
+    print (file_readStr fp size);
+    file_close fp;
+end;

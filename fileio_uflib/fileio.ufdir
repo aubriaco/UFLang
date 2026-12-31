@@ -1,0 +1,8 @@
+file_open
+file_close
+file_readStr
+file_writeStr
+file_size
+file_readNTStr
+file_readInt
+file_readFloat

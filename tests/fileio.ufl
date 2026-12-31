@@ -1,0 +1,55 @@
+@lib:fileio;
+
+# Open failure is a script-visible integer value.
+def missing (file_open "missing.txt" "rb");
+print missing;
+print "\n";
+
+# Write/read, handle copies, append mode, size and EOF.
+def fp (file_open "sample.txt" "wb");
+def alias fp;
+file_writeStr alias "Hello";
+file_writeStr fp " Linux!\n";
+file_close alias;
+
+def fp (file_open "sample.txt" "ab");
+file_writeStr fp "tail";
+file_close fp;
+
+def fp (file_open "sample.txt" "rb");
+def fp2 (file_open "sample.txt" "rb");
+if fp != fp2;
+    print "distinct\n";
+end;
+print (file_readStr fp 5);
+print "\n";
+print (file_size fp);
+print "\n";
+print (file_readStr fp 100);
+print "\n";
+print (file_readStr fp 0);
+print (file_readStr fp 5);
+print "EOF\n";
+print (file_readStr fp2 5);
+print "\n";
+file_close fp;
+file_close fp2;
+
+# Native binary reads: NUL-terminated strings, integer and float.
+def fp (file_open "fixture.bin" "rb");
+print (file_readNTStr fp);
+print "\n";
+print (file_readNTStr fp);
+print "\n";
+print (file_readInt fp);
+print "\n";
+print (file_readFloat fp);
+print "\n";
+file_close fp;
+
+# Fixed-length reads preserve embedded NUL bytes when written back.
+def src (file_open "fixture.bin" "rb");
+def dst (file_open "copy.bin" "wb");
+file_writeStr dst (file_readStr src (file_size src));
+file_close src;
+file_close dst;

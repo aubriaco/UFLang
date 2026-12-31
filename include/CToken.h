@@ -153,11 +153,7 @@ class CTokenCoreCall : public CToken
 {
 public:
 	UFL_APICALLID CallID;
-#ifdef _WIN32
-	HINSTANCE Lib;
-#else
-	int Lib;
-#endif
+	HMODULE Lib;
 	stringc ExternalCall;
 
 	CTokenCoreCall(UFL_APICALLID call) : CToken(ETT_CORECALL), Lib(0)

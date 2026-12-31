@@ -12,7 +12,7 @@
 #ifdef _WIN32
 #include <windows.h>
 #else
-using HMODULE = int;
+using HMODULE = void*;
 #endif
 
 enum UFL_APICALLID
@@ -29,8 +29,10 @@ enum UFL_APICALLID
 
 #define UFLCALL_PRINT(x,y) printf(x,y)
 
-#ifdef UFLLIB_EXPORTS
+#if defined(_WIN32) && defined(UFLLIB_EXPORTS)
 #	define UFLLIB_API extern "C" __declspec(dllexport)
+#elif defined(UFLLIB_EXPORTS) && (defined(__GNUC__) || defined(__clang__))
+#	define UFLLIB_API extern "C" __attribute__((visibility("default")))
 #else
 #	define UFLLIB_API extern "C"
 #endif

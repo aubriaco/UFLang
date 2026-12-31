@@ -10,6 +10,27 @@
 #include "Functions.h"
 #include <cstring>
 #include <cstdlib>
+#ifdef __linux__
+#include <dlfcn.h>
+#endif
+
+CTokenReader::~CTokenReader()
+{
+	for (unsigned int n = 0; n < LibFuncs.size(); ++n)
+		delete LibFuncs[n];
+	LibFuncs.clear();
+
+#if defined(_WIN32) || defined(__linux__)
+	for (auto it = Libraries.rbegin(); it != Libraries.rend(); ++it)
+	{
+#ifdef _WIN32
+		FreeLibrary(*it);
+#else
+		dlclose(*it);
+#endif
+	}
+#endif
+}
 
 bool CTokenReader::readFile(FILE *file)
 {
@@ -341,7 +362,7 @@ bool CTokenReader::doCmd(const stringc& cmd, const stringc& arg)
 	}
 	else if(cmd == "lib")
 	{
-#ifdef _WIN32
+#if defined(_WIN32) || defined(__linux__)
 		if(arg.size() > 0)
 		{
 			stringc fcname = AppPath + "/lib/";
@@ -359,14 +380,25 @@ bool CTokenReader::doCmd(const stringc& cmd, const stringc& arg)
 			flname += arg;
 			flname += ".uflib";
 
-			HINSTANCE lib = LoadLibrary(flname.c_str());
+#ifdef _WIN32
+			HMODULE lib = LoadLibraryA(flname.c_str());
+#else
+			HMODULE lib = dlopen(flname.c_str(), RTLD_NOW | RTLD_LOCAL);
+#endif
 			if(!lib)
 			{
 				fclose(fcalls);
+#ifdef _WIN32
 				printf("LIB ERROR: Failed to load library %s.\n",arg.c_str());
+#else
+				const char* detail = dlerror();
+				printf("LIB ERROR: Failed to load library %s: %s\n",arg.c_str(),
+					detail ? detail : "unknown loader error");
+#endif
 				return false;
 			}
 
+			Libraries.push_back(lib);
 			char buf[128];
 			while(fgets(buf, sizeof(buf), fcalls))
 			{
@@ -378,7 +410,6 @@ bool CTokenReader::doCmd(const stringc& cmd, const stringc& arg)
 					CLibFunc* lf = new CLibFunc();
 					lf->Lib = lib;
 					lf->Cmd = sbuf;
-					//LIBPROC proc = (LIBPROC)GetProcAddress(lib, "createClass");
 					LibFuncs.push_back(lf);
 				}
 			}
@@ -397,7 +428,6 @@ bool CTokenReader::doCmd(const stringc& cmd, const stringc& arg)
 
 CTokenCoreCall* CTokenReader::getLibFuncToken(const stringc& name)
 {
-#ifdef _WIN32
 	for(unsigned int n = 0;n < LibFuncs.size();n++)
 	{
 		if(LibFuncs[n]->Cmd == name.c_str())
@@ -408,7 +438,6 @@ CTokenCoreCall* CTokenReader::getLibFuncToken(const stringc& name)
 			return tcc;
 		}
 	}
-#endif
 	return 0;
 }
 

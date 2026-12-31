@@ -9,6 +9,7 @@
 #ifndef __C_TOKEN_READER_INCLUDED__
 #define __C_TOKEN_READER_INCLUDED__
 #include <stdio.h>
+#include <vector>
 #include <sArray.h>
 #include <CToken.h>
 
@@ -54,6 +55,7 @@ private:
 	array<CToken*> Tokens;
 	array<CLine*> Lines;
 	array<CLibFunc*> LibFuncs;
+	std::vector<HMODULE> Libraries;
 	unsigned int TokenPos, LinePos;
 
 	stringc Path, AppPath;
@@ -61,7 +63,7 @@ private:
 	int VarIncrement;
 public:
 	CTokenReader(stringc path, stringc appPath) : VarIncrement(100), TokenPos(0), LinePos(0), Path(path), AppPath(appPath) { }
-	~CTokenReader() { }
+	~CTokenReader();
 
 	bool readFile(FILE* file);
 	void parseLines();

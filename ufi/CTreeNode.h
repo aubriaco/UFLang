@@ -175,7 +175,7 @@ public:
 	CArithmetic* Arithmetic;
 
 
-	CVariable(int id, E_VARIABLE_TYPE type = EVT_UNKNOWN) : ID(id), Type(type), Offset(0), Func(0), Arithmetic(0) { }
+	CVariable(int id, E_VARIABLE_TYPE type = EVT_UNKNOWN) : ID(id), Type(type), Value(0), Offset(0), Func(0), Arithmetic(0) { }
 
 	void copy(CVariable* dest)
 	{
@@ -497,11 +497,7 @@ public:
 	ParamList Params;
 	unsigned int ParamPos;
 	CLogic* Logic;
-#ifdef _WIN32
-	HINSTANCE Lib;
-#else
-	int Lib;
-#endif
+	HMODULE Lib;
 	stringc ExternalCall;
 
 	CCallFunc(int id) : ID(id), Offset(0), CallID(UFLAPI_NULL), ParamPos(0), Logic(0), Lib(0) { }

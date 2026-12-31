@@ -11,15 +11,26 @@
 #include <iostream>
 #include <string>
 #include <stdexcept>
+#include <filesystem>
+#ifdef __linux__
+#include <dlfcn.h>
+#endif
 
 CBuilder::CBuilder(const char* filename)
 {
-	File = fopen(filename, "r");
 #ifdef _WIN32
 	char tmpPath[MAX_PATH];
-	GetModuleFileName(0, tmpPath, sizeof(tmpPath)-1);
+	const DWORD length = GetModuleFileNameA(nullptr, tmpPath, sizeof(tmpPath));
+	if (!length || length >= sizeof(tmpPath))
+		throw std::runtime_error("Cannot determine UFI executable path.");
 	AppPath = func::getBaseDirFromPath(tmpPath);
+#elif defined(__linux__)
+	// Resolve the actual interpreter executable, even when invoked via PATH
+	// or a symlink, so @lib: works from any current working directory.
+	const auto executable = std::filesystem::read_symlink("/proc/self/exe");
+	AppPath = executable.parent_path().string().c_str();
 #endif
+	File = fopen(filename, "r");
 	Path = func::getBaseDirFromPath(filename);
 	TokenReader = new CTokenReader(Path, AppPath);
 	Tree = new CTreeNode(0);
@@ -111,19 +122,33 @@ CVariable* CBuilder::executeCoreCall(CTreeNode* node, CCallFunc* cf)
 	cf->setParamPos(0);
 	if(cf->CallID == UFLAPI_EXTERN)
 	{
-#ifdef _WIN32
+#if defined(_WIN32) || defined(__linux__)
 		if(cf->Lib)
 		{
-			LIBPROC proc = (LIBPROC)GetProcAddress(cf->Lib, cf->ExternalCall.c_str());
+#ifdef _WIN32
+			LIBPROC proc = reinterpret_cast<LIBPROC>(GetProcAddress(cf->Lib, cf->ExternalCall.c_str()));
+#else
+			LIBPROC proc = reinterpret_cast<LIBPROC>(dlsym(cf->Lib, cf->ExternalCall.c_str()));
+#endif
 			if(!proc)
 			{
-				printf("ERROR: External function not found: %s\n",cf->ExternalCall.c_str());
-				return 0;
+				throw std::runtime_error(std::string("External function not found: ") + cf->ExternalCall.c_str());
 			}
 			CCallFunc resolved(cf->ID);
-			for(unsigned int n = 0; n < cf->Params.size();n++)
-				resolved.Params.push_back(getVarResult(node, cf->Params[n]));
-			CVariable* v = proc(node, &resolved);
+			CVariable* v = nullptr;
+			try
+			{
+				for(unsigned int n = 0; n < cf->Params.size();n++)
+					resolved.Params.push_back(getVarResult(node, cf->Params[n]));
+				v = proc(node, &resolved);
+			}
+			catch (...)
+			{
+				// These resolved parameters borrow interpreter-owned values.
+				// Do not let CCallFunc's destructor delete them on error.
+				resolved.Params.clear();
+				throw;
+			}
 			resolved.Params.clear();
 			if(v)
 			{
@@ -249,7 +274,12 @@ CVariable* CBuilder::getVarResult(CTreeNode* node, CVariable* v)
 	if(v->Func)
 	{
 		if(v->Func->CallID != UFLAPI_NULL)
-			return executeCoreCall(node, v->Func);
+		{
+			CVariable* result = executeCoreCall(node, v->Func);
+			if (!result)
+				throw std::runtime_error("Function did not return a value.");
+			return result;
+		}
 		CTreeNode* child = node->getChildById(v->Func->ID);
 		if(!child)
 			throw std::runtime_error("Undefined function ID " + std::to_string(v->Func->ID) + ".");
